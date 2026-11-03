@@ -1,125 +1,174 @@
 # Personalized TED Talks Recommendation System Using Machine Learning
 
-## Overview
+## Project Overview
 
-The **Personalized TED Talks Recommendation System** is a machine learning project that aims to recommend relevant TED Talks based on their content and similarity to a talk selected by the user.
+The Personalized TED Talks Recommendation System is a machine learning project that recommends TED Talks based on the similarity of their textual content.
 
-The project uses TED Talk metadata and transcripts to prepare textual information for a content-based recommendation system.
+The system uses Natural Language Processing (NLP) techniques to process TED Talk titles, descriptions, tags, and transcripts. TF-IDF vectorization converts the text into numerical representations, and cosine similarity identifies talks with similar content.
+
+The objective is to help users discover relevant TED Talks based on the content of a talk they are interested in.
 
 ## Objectives
 
-- Collect and understand TED Talk metadata and transcript data.
-- Explore data quality, missing values, duplicates, and transcript coverage.
-- Clean and combine relevant text fields.
-- Convert textual information into numerical features using TF-IDF.
-- Build a content-based recommendation engine using similarity scores.
-- Evaluate the recommendation system using an appropriate evaluation strategy.
+- Explore and preprocess TED Talks metadata and transcripts.
+- Extract meaningful textual features from TED Talks.
+- Convert textual information into numerical representations using TF-IDF.
+- Calculate similarity between talks using cosine similarity.
+- Develop a content-based recommendation engine.
+- Investigate collaborative and hybrid recommendation approaches based on available data.
+- Evaluate the recommendation system and document its performance.
 
-## Technology Stack
+## Technologies Used
 
-- **Language:** Python
-- **Development Environment:** Visual Studio Code and Jupyter Notebook
-- **Data Processing:** Pandas, NumPy
-- **Data Visualization:** Matplotlib, Seaborn
-- **Machine Learning:** Scikit-learn
-- **Version Control:** Git and GitHub
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Seaborn
+- Jupyter Notebook
+- Natural Language Processing (NLP)
+- TF-IDF
+- Cosine Similarity
 
 ## Dataset
 
-The project uses two TED Talk datasets:
+The project uses two datasets:
 
-- `ted_main.csv` — TED Talk metadata, including titles, speakers, descriptions, tags, and other attributes.
-- `transcripts.csv` — TED Talk transcripts associated with their URLs.
+- `ted_main.csv` – TED Talk metadata, including titles, descriptions, speakers, tags, views, and other information.
+- `transcripts.csv` – TED Talk transcripts.
 
-The metadata dataset contains 2,550 talks. After duplicate transcript records were removed, 2,464 unique transcript records remained. The datasets were merged using normalized URLs, preserving all 2,550 metadata records.
+The datasets are merged and preprocessed to create the combined dataset:
 
-**Dataset note:** The original datasets are not included in this repository. Obtain them from their original source and ensure that the applicable license and terms permit your intended use.
+`data/processed/ted_processed.csv`
+
+The combined dataset contains 2,550 TED Talks and 21 columns.
+
+## Recommendation Methodology
+
+The current recommendation engine follows a content-based filtering approach.
+
+1. **Data Collection:** Collect TED Talk metadata and transcripts.
+2. **Data Exploration and Preprocessing:** Explore the datasets, examine missing values, clean and combine textual information.
+3. **Feature Engineering and Vectorization:** Use TF-IDF to convert combined TED Talk text into numerical vectors.
+4. **Recommendation Engine:** Calculate cosine similarity between TED Talks and recommend the most similar talks.
+5. **Evaluation:** Assess recommendation performance using suitable evaluation methods.
+6. **Deployment:** Develop a Streamlit application.
+7. **Documentation:** Document the project and its findings.
+
+## Content-Based Recommendation Engine
+
+The system uses:
+
+- **TF-IDF Vectorization:** Converts TED Talk text into numerical feature vectors.
+- **Cosine Similarity:** Measures similarity between the numerical representations of talks.
+- **Ranking:** Sorts candidate talks by similarity and returns the top recommendations.
+
+The current TF-IDF matrix has a shape of `(2550, 10000)`, and the cosine similarity matrix has a shape of `(2550, 2550)`.
+
+## Dataset Limitation
+
+The available dataset contains aggregate audience reaction counts and total views. It does not contain individual user IDs or user–talk interaction records.
+
+Therefore, a genuine user–item interaction matrix cannot be constructed, and traditional collaborative filtering cannot be implemented using the current dataset.
+
+A true hybrid approach combining content-based and collaborative filtering is consequently not feasible with the available data.
+
+The project currently proceeds with content-based filtering.
 
 ## Project Structure
 
 ```text
-Personalized_TED_Talks_Recommendation_System/
+personalized-ted-talks-recommender/
+│
 ├── data/
-│   ├── raw/                 # Original datasets
-│   └── processed/           # Prepared datasets
+│   ├── raw/
+│   │   ├── ted_main.csv
+│   │   └── transcripts.csv
+│   └── processed/
+│       └── ted_processed.csv
+│
+├── models/
+│   ├── tfidf_vectorizer.pkl
+│   ├── tfidf_matrix.npz
+│   └── cosine_similarity_matrix.npy
+│
 ├── notebooks/
-│   └── 01_eda_and_preprocessing.ipynb
-├── src/                     # Reusable Python modules
-├── models/                  # Saved model artifacts
-├── reports/                 # Analysis and evaluation reports
+│   ├── 01_eda_and_preprocessing.ipynb
+│   ├── 02_feature_engineering_and_vectorization.ipynb
+│   └── 03_recommendation_engine.ipynb
+│
+├── src/
 ├── .gitignore
 ├── requirements.txt
 └── README.md
 ```
 
-## Current Progress
-
-### Module 1: Data Collection
-- Loaded TED Talk metadata and transcript datasets.
-- Inspected dataset structure and columns.
-
-### Module 2: Exploratory Data Analysis and Preprocessing
-- Examined missing values, duplicate URLs, numerical statistics, and transcript coverage.
-- Removed duplicate transcript records after confirming identical transcript text.
-- Merged metadata and transcripts using normalized URLs.
-- Handled missing text values in the modeling dataset.
-- Created a `combined_text` field using titles, descriptions, tags, and transcripts.
-- Saved the prepared dataset as `data/processed/ted_processed.csv`.
-
-### Planned Modules
-- **Module 3:** Feature Engineering and TF-IDF Vectorization
-- **Module 4:** Content-Based Recommendation Engine
-- **Module 5:** Recommendation Evaluation
-
-The recommendation engine and evaluation stages are still under development.
-
-## Getting Started
+## How to Run the Project
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd Personalized_TED_Talks_Recommendation_System
+git clone -b student/subhasis-456 https://github.com/springboardmentor620-ai/personalized-ted-talks-recommender.git
 ```
 
-### 2. Create and activate a virtual environment
+### 2. Navigate to the project directory
 
-On Windows PowerShell:
+```bash
+cd personalized-ted-talks-recommender
+```
+
+### 3. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### 4. Activate the virtual environment (Windows PowerShell)
 
 ```powershell
-python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+### 5. Install dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### 4. Prepare the datasets
+### 6. Open the notebooks
 
-Place the source files in `data/raw/`:
+```bash
+code .
+```
 
-- `ted_main.csv`
-- `transcripts.csv`
+Run the notebooks in numerical order using Jupyter Notebook or VS Code.
 
-Ensure that you have permission to use the datasets under their applicable terms.
+## Current Project Progress
 
-### 5. Run the notebook
+- [x] Module 1: Data Collection
+- [x] Module 2: Data Exploration and Preprocessing
+- [x] Module 3: Feature Engineering and Vectorization
+- [x] Module 4: Develop Recommendation Engine
+- [ ] Module 5: Evaluation Metrics
+- [ ] Module 6: Deployment via Streamlit App
+- [ ] Module 7: Presentation and Documentation
 
-Open `notebooks/01_eda_and_preprocessing.ipynb` in VS Code and execute the cells in order.
+## Model Artifacts
 
-If required, adjust relative file paths to match your notebook's working directory.
+The following trained artifacts are saved in the `models/` directory:
 
-## Expected Outcome
+- `tfidf_vectorizer.pkl`
+- `tfidf_matrix.npz`
+- `cosine_similarity_matrix.npy`
 
-The intended outcome is a content-based recommendation system that identifies TED Talks with similar textual content and recommends relevant talks to users.
+These files allow the recommendation engine to reuse the fitted vectorizer and precomputed representations.
 
 ## Project Status
 
-**Current stage:** Data collection, exploratory data analysis, and preprocessing completed; TF-IDF vectorization and recommendation development are upcoming.
+The content-based TED Talks recommendation engine has been developed and functionally tested using sample TED Talks. Formal evaluation and application deployment are the next stages of development.
 
-## Disclaimer
+---
 
-This project is developed for educational and machine learning practice purposes. TED and the TED Talks referenced in the dataset belong to their respective rights holders.
+**Project:** Personalized TED Talks Recommendation System Using Machine Learning  
+**Program:** Infosys Springboard Internship
