@@ -1,206 +1,297 @@
-# Personalized TED Talks Recommendation System Using Machine Learning
+# 🎤 Personalized TED Talks Recommendation System
 
-A content-based recommendation system that helps users discover relevant TED Talks by analyzing talk titles, descriptions, tags, and transcripts.
+### Discover ideas worth spreading, personalized around your interests.
 
-## Project Overview
+A machine learning-powered TED Talks discovery platform that recommends relevant talks using **Natural Language Processing (NLP), TF-IDF vectorization, and cosine similarity**.
 
-The Personalized TED Talks Recommendation System uses Natural Language Processing (NLP) and machine learning techniques to recommend TED Talks based on content similarity.
+Explore thousands of TED Talks, discover related ideas, and find your next inspiring talk through an interactive web application.
 
-The system processes TED Talk metadata and transcripts, converts textual information into numerical representations using **TF-IDF (Term Frequency–Inverse Document Frequency)**, and calculates similarity using **cosine similarity**.
+<p align="center">
 
-Users can explore the TED Talks catalogue, select a talk, and receive five recommendations based on its content through a web application.
+  <a href="https://ted-talk-recommendation-project.vercel.app/"><strong>🌐 Live Demo</strong></a> •
+  <a href="https://ted-talk-recommendation-project.onrender.com/docs"><strong>📚 API Documentation</strong></a> •
+  <a href="https://github.com/subhasis-456/TED_talk_recommendation_project"><strong>💻 GitHub Repository</strong></a>
 
-The project was developed as part of the **Infosys Springboard Internship Program**.
+</p>
 
-## Objectives
+---
 
-- Collect and preprocess TED Talks metadata and transcripts.
-- Explore and analyze the dataset using Exploratory Data Analysis (EDA).
-- Extract meaningful textual features from TED Talks.
-- Convert textual information into numerical representations using TF-IDF.
-- Calculate content similarity using cosine similarity.
-- Develop a content-based recommendation engine.
-- Evaluate recommendation quality using standard ranking metrics.
-- Integrate the recommendation engine with a web application.
+## ✨ Project Highlights
 
-## Technologies Used
+- **2,550 TED Talks** available for discovery.
+- **Content-based recommendations** powered by TF-IDF and cosine similarity.
+- **Natural Language Processing** to understand and represent talk content.
+- **Dynamic recommendations** based on the selected TED Talk.
+- **Search and topic filtering** to explore the catalogue.
+- **Pagination** for convenient browsing.
+- **Full-stack architecture** using FastAPI and React.
+- **Cloud deployment** using Render and Vercel.
+
+## 🖥️ Application Preview
+
+**Explore TED Discover**
+
+[![TED Discover Application](https://ted-talk-recommendation-project.vercel.app/)](https://ted-talk-recommendation-project.vercel.app/)
+
+🔗 **Live Application:** https://ted-talk-recommendation-project.vercel.app/
+
+---
+
+## 🧠 About the Project
+
+The Personalized TED Talks Recommendation System aims to make discovering meaningful TED Talks easier.
+
+With thousands of talks covering science, technology, psychology, education, business, creativity, and other subjects, finding relevant content can be challenging.
+
+This project addresses that problem through a content-based recommendation approach.
+
+The recommendation engine analyzes textual information such as:
+
+- Talk titles
+- Descriptions
+- Tags
+- Transcripts
+
+The extracted textual features are converted into numerical representations using **TF-IDF**, and cosine similarity is used to identify talks with similar content.
+
+When a user selects a TED Talk, the system ranks other talks based on their content similarity and returns the top recommendations.
+
+---
+
+## 🚀 Live Deployment
+
+| Component | Platform | Link |
+|---|---|---|
+| Frontend | Vercel | [Open Application](https://ted-talk-recommendation-project.vercel.app/) |
+| Backend | Render | [Open API](https://ted-talk-recommendation-project.onrender.com/) |
+| API Documentation | FastAPI | [Swagger UI](https://ted-talk-recommendation-project.onrender.com/docs) |
+| Health Check | FastAPI | [Check API Status](https://ted-talk-recommendation-project.onrender.com/api/health) |
+
+**Deployment architecture:**
+
+- Frontend hosted on Vercel.
+- Backend hosted on Render.
+- Frontend communicates with backend through REST APIs.
+- CORS configured to allow production frontend requests.
+
+*Note: The Render free instance may sleep after inactivity, resulting in a delay on the first request.*
+
+---
+
+## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
+| Programming Language | Python, TypeScript, JavaScript |
 | Data Processing | Pandas, NumPy |
 | Machine Learning | Scikit-learn |
 | NLP | TF-IDF |
-| Similarity Measurement | Cosine Similarity |
+| Similarity Algorithm | Cosine Similarity |
 | Data Visualization | Matplotlib, Seaborn |
-| Model Development | Jupyter Notebook |
 | Backend | FastAPI, Uvicorn |
 | Frontend | React, TypeScript |
 | Frontend Framework | TanStack Start, Vite |
-| API Integration | REST API |
+| Styling | Tailwind CSS |
+| API Communication | REST API |
 | Version Control | Git, GitHub |
+| Backend Deployment | Render |
+| Frontend Deployment | Vercel |
 
-## Dataset
+---
 
-The project uses two datasets:
+## 📊 Dataset Overview
 
-- **ted_main.csv:** Contains TED Talk metadata, including titles, descriptions, speakers, tags, views, duration, and other information.
-- **transcripts.csv:** Contains the transcripts of TED Talks.
+The project uses TED Talks metadata and transcript datasets.
 
-The datasets are merged using their corresponding URLs to create a combined dataset.
+**Dataset files:**
 
-**Dataset statistics:**
+- `ted_main.csv` — TED Talk metadata, including titles, descriptions, speakers, tags, views, duration, and other information.
+- `transcripts.csv` — TED Talk transcripts.
+
+The datasets are combined using their corresponding URLs to create a unified dataset for analysis and recommendation.
+
+### Dataset Statistics
 
 | Description | Value |
 |---|---:|
-| TED Talks | 2,550 |
+| Total TED Talks | 2,550 |
 | Metadata columns | 17 |
 | Transcript records | 2,467 |
 | Combined dataset shape | 2,550 × 21 |
 | Transcript coverage | 96.63% |
 
-The processed dataset is saved as:
+**Processed dataset:** `data/processed/ted_processed.csv`
 
-`data/processed/ted_processed.csv`
+---
 
-## Recommendation Methodology
+## ⚙️ How the Recommendation Engine Works
 
-The project follows a content-based filtering approach.
+The project follows a **Content-Based Filtering** approach.
 
 ### 1. Data Collection
 
-Collected TED Talk metadata and transcript datasets.
+Collected TED Talks metadata and transcript datasets.
 
-### 2. Data Exploration and Preprocessing
+### 2. Exploratory Data Analysis (EDA)
 
 - Examined dataset structure and data quality.
-- Analyzed missing values and duplicate records.
-- Explored talk duration, views, and textual information.
-- Prepared and combined relevant textual features.
+- Identified missing values and duplicate records.
+- Analyzed talk duration, views, and textual information.
+- Explored patterns in TED Talks content.
 
-### 3. Feature Engineering and Vectorization
+### 3. Data Preprocessing
 
+- Cleaned and prepared textual information.
 - Selected relevant textual features.
-- Combined textual information for recommendation.
-- Applied TF-IDF vectorization.
-- Generated numerical representations of TED Talks.
+- Combined meaningful text attributes for recommendation.
 
-### 4. Recommendation Engine
+### 4. TF-IDF Vectorization
 
-- Calculated cosine similarity between TED Talks.
-- Excluded the selected talk from its own recommendations.
-- Ranked other talks based on similarity.
-- Returned the top five recommendations.
+TF-IDF (Term Frequency–Inverse Document Frequency) converts textual information into numerical feature vectors.
 
-### 5. Evaluation
+It assigns importance to words based on their frequency within a document and across the collection.
 
-Evaluated recommendation quality using:
+The resulting feature matrix represents each TED Talk numerically.
 
-- Precision@5
-- Recall@5
-- Normalized Discounted Cumulative Gain (NDCG@5)
-- Mean Average Precision (MAP@5)
+### 5. Cosine Similarity
 
-### 6. Web Application
+Cosine similarity measures the similarity between the TF-IDF representations of TED Talks.
 
-Integrated the recommendation engine with a FastAPI backend and a React frontend.
+The system uses these similarity scores to identify talks with related content.
 
-Users can explore talks, search and filter the catalogue, select a TED Talk, and view dynamically generated recommendations.
+### 6. Recommendation Generation
 
-## Content-Based Recommendation Engine
+- Takes a selected TED Talk as input.
+- Retrieves its similarity scores.
+- Excludes the selected talk from its own recommendations.
+- Ranks other talks by similarity.
+- Returns the top five recommendations.
 
-The recommendation engine uses:
+---
 
-**TF-IDF Vectorization**
+## 📈 Model Evaluation
 
-Converts textual information into numerical feature vectors based on the importance of terms within the talks.
+The recommendation engine was evaluated using the available `related_talks` metadata as a relevance proxy.
 
-**Cosine Similarity**
+Evaluation was performed across **510 queries**.
 
-Measures the similarity between the numerical representations of TED Talks.
+### Evaluation Results
 
-**Recommendation Ranking**
-
-Ranks candidate talks according to their cosine similarity scores and returns the top five results.
-
-### Model Artifacts
-
-The following artifacts are generated and saved in the `models/` directory:
-
-| Artifact | Description |
-|---|---|
-| `tfidf_vectorizer.pkl` | Fitted TF-IDF vectorizer |
-| `tfidf_matrix.npz` | Sparse TF-IDF feature matrix |
-| `cosine_similarity_matrix.npy` | Precomputed similarity matrix |
-
-**Matrix dimensions:**
-
-- TF-IDF matrix: `(2550, 10000)`
-- Cosine similarity matrix: `(2550, 2550)`
-
-## Model Evaluation
-
-The recommendation engine was evaluated using `related_talks` metadata as a proxy for relevance.
-
-The evaluation was performed across 510 queries.
-
-| Evaluation Metric | Score |
+| Metric | Score |
 |---|---:|
 | Precision@5 | 0.460392 |
 | Recall@5 | 0.385621 |
 | NDCG@5 | 0.780406 |
 | MAP@5 | 0.384878 |
 
-**Evaluation note:** These results measure recommendation performance against the available `related_talks` relevance proxy. They should not be interpreted as results from an independent conventional 80/20 train-test split or as direct measurements of user satisfaction.
+### Understanding the Metrics
 
-## Dataset Limitation
+- **Precision@5:** Measures the proportion of relevant talks among the top five recommendations.
+- **Recall@5:** Measures how many relevant talks are retrieved within the top five.
+- **NDCG@5:** Evaluates the quality of the recommendation ranking.
+- **MAP@5:** Measures ranking performance based on average precision.
 
-The available dataset contains aggregate audience reaction counts and total views, but does not contain individual user IDs or user–talk interaction records.
+**Evaluation note:** These scores are based on the dataset's `related_talks` metadata as a proxy for relevance. They are not results from an independent conventional 80/20 train-test split or direct measurements of user satisfaction.
 
-Therefore, a genuine user–item interaction matrix cannot be constructed, and traditional collaborative filtering cannot be implemented using the current dataset.
+---
 
-The project consequently uses content-based filtering rather than claiming a collaborative or hybrid recommendation model.
+## 🏗️ System Architecture
 
-## Web Application Architecture
-
-The application consists of two main components.
+The application consists of two major components.
 
 ### Backend — FastAPI
 
-The backend provides REST API endpoints to:
+Responsible for:
 
-- Retrieve the TED Talks catalogue.
-- Retrieve details of an individual talk.
-- Generate recommendations for a selected talk.
-- Provide a health-check endpoint.
+- Loading processed TED Talks data.
+- Loading saved machine learning artifacts.
+- Generating content-based recommendations.
+- Providing REST API endpoints.
+- Handling frontend API requests.
 
 ### Frontend — React and TypeScript
 
-The frontend provides:
+Responsible for:
 
-- Homepage and project information.
-- TED Talks catalogue containing 2,550 talks.
-- Search and topic filtering.
-- Paginated talk browsing.
-- Individual talk details.
-- Dynamic recommendations based on the selected talk.
+- Displaying the TED Discover homepage.
+- Browsing the TED Talks catalogue.
+- Searching and filtering talks by topic.
+- Paginating the catalogue.
+- Displaying individual talk details.
+- Showing dynamically generated recommendations.
 
-## API Endpoints
+### Recommendation Pipeline
 
-The backend exposes the following endpoints:
+```text
+       TED Talks Dataset
+               |
+               v
+       Data Preprocessing
+               |
+               v
+       Text Feature Engineering
+               |
+               v
+         TF-IDF Vectorization
+               |
+               v
+        Cosine Similarity
+               |
+               v
+       Recommendation Ranking
+               |
+               v
+          Top 5 Talks
+               |
+               v
+          FastAPI Backend
+               |
+               v
+       React Frontend
+               |
+               v
+          User Interface
+```
+
+---
+
+## 📦 Model Artifacts
+
+The trained and processed machine learning artifacts are stored in the `models/` directory.
+
+| File | Description |
+|---|---|
+| `tfidf_vectorizer.pkl` | Fitted TF-IDF vectorizer |
+| `tfidf_matrix.npz` | Sparse TF-IDF feature matrix |
+| `cosine_similarity_matrix.npy` | Precomputed cosine similarity matrix |
+
+**Matrix dimensions:**
+
+- TF-IDF matrix: `(2550, 10000)`
+- Cosine similarity matrix: `(2550, 2550)`
+
+---
+
+## 🔌 API Endpoints
+
+The backend exposes the following REST API endpoints.
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/api/health` | Backend health check |
 | GET | `/talks/` | Retrieve TED Talks catalogue |
-| GET | `/talks/{talk_id}` | Retrieve an individual talk |
-| GET | `/recommendations/{talk_id}?k=5` | Retrieve top five recommendations |
+| GET | `/talks/{talk_id}` | Retrieve individual talk details |
+| GET | `/recommendations/{talk_id}?k=5` | Generate top five recommendations |
 
-Interactive API documentation is available at:
+### Interactive API Documentation
 
-`http://127.0.0.1:8000/docs`
+Explore and test the API using FastAPI Swagger UI:
 
-## Project Structure
+[Open API Documentation](https://ted-talk-recommendation-project.onrender.com/docs)
+
+---
+
+## 📁 Project Structure
 
 ```text
 personalized-ted-talks-recommender/
@@ -211,16 +302,20 @@ personalized-ted-talks-recommender/
 │       │   └── routes/
 │       │       ├── recommendations.py
 │       │       └── talks.py
+│       │
 │       ├── schemas/
 │       │   └── recommendation.py
+│       │
 │       ├── services/
 │       │   └── recommendation_service.py
+│       │
 │       └── main.py
 │
 ├── data/
 │   ├── raw/
 │   │   ├── ted_main.csv
 │   │   └── transcripts.csv
+│   │
 │   └── processed/
 │       └── ted_processed.csv
 │
@@ -231,8 +326,8 @@ personalized-ted-talks-recommender/
 │   │   ├── data/
 │   │   ├── hooks/
 │   │   ├── lib/
-│   │   │   └── api/
 │   │   └── routes/
+│   │
 │   ├── package.json
 │   ├── package-lock.json
 │   └── vite.config.ts
@@ -250,63 +345,74 @@ personalized-ted-talks-recommender/
 │
 ├── .gitignore
 ├── README.md
-└── requirements.txt
+├── requirements.txt
+└── requirements-render.txt
 ```
 
-## Installation and Setup
+---
+
+## 💻 Installation and Local Setup
+
+Follow these steps to run the project locally.
 
 ### Prerequisites
+
+Make sure you have installed:
 
 - Python 3.10 or later
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone -b student/subhasis-456 https://github.com/springboardmentor620-ai/personalized-ted-talks-recommender.git
+git clone https://github.com/subhasis-456/TED_talk_recommendation_project.git
 ```
 
-### 2. Navigate to the project directory
+### 2. Navigate to the Project
 
 ```bash
-cd personalized-ted-talks-recommender
+cd TED_talk_recommendation_project
 ```
 
-### 3. Create and activate a Python virtual environment
-
-Windows PowerShell:
+### 3. Create a Python Virtual Environment
 
 ```powershell
 python -m venv .venv
+```
+
+Activate it using Windows PowerShell:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Python dependencies
+### 4. Install Backend Dependencies
 
-```bash
-pip install -r requirements.txt
-pip install fastapi uvicorn
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-### 5. Install frontend dependencies
+### 5. Configure the Frontend Environment
+
+Create a `.env` file inside the `frontend/` directory.
+
+Add:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+### 6. Install Frontend Dependencies
 
 ```powershell
 cd frontend
 npm ci
 ```
 
-### 6. Configure the frontend API URL
+### 7. Start the Backend
 
-Create a `.env` file inside the `frontend/` directory:
-
-```env
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
-
-### 7. Run the backend
-
-Open a terminal at the project root and execute:
+Open a terminal in the project root and execute:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --reload
@@ -316,7 +422,11 @@ Backend URL:
 
 `http://127.0.0.1:8000`
 
-### 8. Run the frontend
+API documentation:
+
+`http://127.0.0.1:8000/docs`
+
+### 8. Start the Frontend
 
 Open another terminal:
 
@@ -329,18 +439,59 @@ Frontend URL:
 
 `http://localhost:8080`
 
-The backend and frontend must both be running to use the application with live recommendation data.
+The frontend and backend must both be running to use the application with live recommendation data.
 
-## Future Scope
+---
 
-- Explore embedding-based representations for improved semantic similarity.
-- Incorporate user interaction data if it becomes available.
-- Deploy the application for public access.
+## ⚠️ Dataset Limitations
 
-## Project Information
+The available dataset contains aggregate audience reaction counts and total views, but does not include individual user IDs or user–talk interaction records.
 
-**Project:** Personalized TED Talks Recommendation System Using Machine Learning
+Therefore:
 
-**Program:** Infosys Springboard Internship Program
+- A genuine user–item interaction matrix cannot be constructed.
+- Traditional collaborative filtering cannot be implemented using the current dataset.
+- The project uses content-based filtering rather than claiming a collaborative or hybrid recommendation model.
 
-**Status:** Core recommendation engine, evaluation, and web application implemented and tested.
+---
+
+## 🔮 Future Improvements
+
+Potential areas for further development include:
+
+- Exploring transformer-based embeddings for improved semantic similarity.
+- Improving recommendation quality through additional NLP techniques.
+- Incorporating user interaction data if it becomes available.
+- Introducing user preference-based personalization.
+- Expanding recommendation evaluation with additional relevance measures.
+
+---
+
+## 🎓 Project Information
+
+| Detail | Information |
+|---|---|
+| Project | Personalized TED Talks Recommendation System Using Machine Learning |
+| Program | Infosys Springboard Internship Program |
+| Domain | Machine Learning, NLP, Full-Stack Development |
+| Recommendation Approach | Content-Based Filtering |
+| Deployment | Vercel + Render |
+| Status | Implemented, deployed, and tested |
+
+---
+
+## 👨‍💻 Author
+
+**Subhasis Dey**
+
+B.Tech — Computer Science / Information Technology
+
+[![GitHub](https://img.shields.io/badge/GitHub-subhasis--456-181717?style=for-the-badge&logo=github)](https://github.com/subhasis-456)
+
+---
+
+<p align="center">
+  <strong>Discover ideas. Explore perspectives. Keep learning.</strong>
+  <br/>
+  Built with ❤️ using Machine Learning, NLP, and Full-Stack Development.
+</p>
